@@ -1,3 +1,6 @@
+const fb=document.querySelectorAll('.filters .f'),cards=document.querySelectorAll('.grid .card[data-cat]');
+const pick=f=>{fb.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));if(history.replaceState)history.replaceState(null,'',f==='all'?location.pathname:'#'+f.toLowerCase())};
+fb.forEach(b=>b.onclick=()=>pick(b.dataset.f));const fromHash=()=>{if(!fb.length)return;const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),m=[...fb].find(b=>b.dataset.f.toLowerCase()===h);pick(m?m.dataset.f:'all')};if(location.hash)fromHash();addEventListener('hashchange',fromHash);
 const box=document.createElement('div');box.className='box';box.innerHTML='<button class="nav l" aria-label="previous">‹</button><img alt=""><p></p><button class="nav r" aria-label="next">›</button>';document.body.appendChild(box);
 let group=[],at=0;const show=k=>{at=(k+group.length)%group.length;const i=group[at];box.querySelector('img').src=i.dataset.full;box.querySelector('p').textContent=i.alt||'';box.classList.add('on')};
 box.onclick=e=>{if(e.target.classList.contains('nav'))return;box.classList.remove('on')};box.querySelector('.l').onclick=()=>show(at-1);box.querySelector('.r').onclick=()=>show(at+1);

@@ -34,7 +34,7 @@
 <table>
   <tr>
     <td width="33%" valign="top"><sub>MODEL</sub><br><b>Ancient Stone Golem</b></td>
-    <td width="33%" valign="top"><sub>CATEGORY</sub><br><b>Creature</b></td>
+    <td width="33%" valign="top"><sub>CATEGORY</sub><br><b>Fantasy</b></td>
     <td width="33%" valign="top"><sub>PLATFORM</sub><br><b>Minecraft Bedrock</b></td>
   </tr>
   <tr>
